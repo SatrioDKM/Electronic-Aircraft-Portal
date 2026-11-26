@@ -101,11 +101,26 @@
                             </div>
                         </div>
 
-                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400">
-                            <span>Installed Parts: <strong class="text-slate-200">{{ $aircraft->parts->count() }} units</strong></span>
-                            <a href="{{ route('engineering.components', ['aircraft_id' => $aircraft->id]) }}" class="text-sky-400 hover:underline">
-                                View Parts &rarr;
-                            </a>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                            <span class="text-slate-400">Komponen: <strong class="text-slate-200">{{ $aircraft->parts->count() }} item terdaftar</strong></span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="{{ route('engineering.components', ['aircraft_id' => $aircraft->id]) }}" class="px-2.5 py-1 text-xs text-slate-400 hover:text-white rounded bg-slate-800/60 border border-slate-700/60 transition">
+                                    Tabel
+                                </a>
+                                <a href="{{ route('engineering.aircrafts.show', $aircraft) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-semibold text-xs border border-sky-500/40 transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                    Buku Teknis
+                                </a>
+                                <a href="{{ route('engineering.aircrafts.documents', $aircraft) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-semibold text-xs border border-emerald-500/40 transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                                    Arsip Dokumen
+                                </a>
+                                @can('view_planning')
+                                    <a href="{{ route('engineering.aircrafts.planning', $aircraft) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold text-xs border border-amber-500/40 transition">
+                                        Workspace Planning
+                                    </a>
+                                @endcan
+                            </div>
                         </div>
                     </div>
                 @endforeach

@@ -6,6 +6,9 @@ use App\Models\Aircraft;
 use App\Models\AuditLog;
 use App\Models\FlightLog;
 use App\Models\Part;
+use App\Models\PlanningCpcpItem;
+use App\Models\PlanningLlpComponent;
+use App\Models\PlanningPartTimeComponent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -73,6 +76,33 @@ class FlightLogController extends Controller
                 $part->csn_fc = $part->csn_fc + $validated['added_fc'];
                 $part->cso_fc = $part->cso_fc + $validated['added_fc'];
                 $part->save();
+            }
+
+            // 3b. Sinkronisasi kalkulasi Workspace Planning (Part Time, CPCP, & LLP)
+            $ptItems = PlanningPartTimeComponent::where('aircraft_id', $aircraft->id)->lockForUpdate()->get();
+            foreach ($ptItems as $pt) {
+                $pt->asset_tsn = round($aircraft->total_fh, 2);
+                $pt->asset_csn = $aircraft->total_fc;
+                $pt->running_hours = round((float) $pt->running_hours + $validated['added_fh'], 2);
+                $pt->running_cycles = (int) $pt->running_cycles + (int) $validated['added_fc'];
+                $pt->tso_hours = round((float) $pt->tso_hours + $validated['added_fh'], 2);
+                $pt->cso_cycles = (int) $pt->cso_cycles + (int) $validated['added_fc'];
+                $pt->recalculateRemaining();
+                $pt->save();
+            }
+
+            $cpcpItems = PlanningCpcpItem::where('aircraft_id', $aircraft->id)->lockForUpdate()->get();
+            foreach ($cpcpItems as $cp) {
+                $cp->recalculateRemaining((float) $aircraft->total_fh, (int) $aircraft->total_fc);
+                $cp->save();
+            }
+
+            $llpItems = PlanningLlpComponent::where('aircraft_id', $aircraft->id)->lockForUpdate()->get();
+            foreach ($llpItems as $llp) {
+                $llp->current_tsn = round((float) $llp->current_tsn + $validated['added_fh'], 2);
+                $llp->current_csn = (int) $llp->current_csn + (int) $validated['added_fc'];
+                $llp->recalculateRemaining();
+                $llp->save();
             }
 
             // 4. Catat ke audit_logs

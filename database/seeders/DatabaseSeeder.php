@@ -683,5 +683,20 @@ class DatabaseSeeder extends Seeder
             'description' => 'Created Work Package WP-2026-001 for PK-EAP02 A-Check.',
             'created_at' => Carbon::now()->subDays(3),
         ]);
+
+        // 15. Standard ATA Chapters & Sub-Chapters Hierarchy
+        $this->call(AtaChapterSeeder::class);
+
+        // 16. Aircraft Document Archive Folders (PK-NYU MSN 1153 & Fleet)
+        $this->call(AircraftDocumentFolderSeeder::class);
+
+        // 17. Summary DMI Sample Data (PK-NYU)
+        $this->call(DeferredMaintenanceItemSeeder::class);
+
+        // 18. Engineering AD List, SB List & Component Status List Sample Data (PK-NYU)
+        $this->call(EngineeringComplianceListSeeder::class);
+
+        // 19. Planning Workspace Asset Scopes (1-2-1-3) & Sample Data
+        $this->call(PlanningWorkspaceSeeder::class);
     }
 }

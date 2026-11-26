@@ -1,3 +1,60 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ========================================================
+   GLOBAL FORM & INPUT CONTRAST FIXES
+   ======================================================== */
+
+/* 1. Form controls inside white / light backgrounds */
+.bg-white input,
+.bg-white select,
+.bg-white textarea,
+input.bg-white,
+select.bg-white,
+textarea.bg-white,
+form.bg-white input,
+form.bg-white select,
+form.bg-white textarea {
+    color: #0f172a !important; /* text-slate-900 */
+    background-color: #ffffff !important;
+}
+
+.bg-white input::placeholder,
+.bg-white textarea::placeholder,
+input.bg-white::placeholder,
+textarea.bg-white::placeholder {
+    color: #64748b !important; /* text-slate-500: kontras dan terbaca jelas */
+    opacity: 1 !important;
+}
+
+.bg-white select option,
+select.bg-white option,
+form.bg-white select option {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+/* 2. Form controls inside dark / slate backgrounds */
+.bg-slate-950,
+.bg-slate-900,
+input.bg-slate-950,
+select.bg-slate-950,
+textarea.bg-slate-950,
+input.bg-slate-900,
+select.bg-slate-900,
+textarea.bg-slate-900 {
+    color: #f8fafc !important; /* text-slate-50 */
+}
+
+input.bg-slate-950::placeholder,
+input.bg-slate-900::placeholder {
+    color: #94a3b8 !important; /* text-slate-400 */
+    opacity: 1 !important;
+}
+
+select.bg-slate-950 option,
+select.bg-slate-900 option {
+    background-color: #020617 !important;
+    color: #f8fafc !important;
+}

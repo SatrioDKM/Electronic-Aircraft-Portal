@@ -14,6 +14,8 @@ class TechnicalDocument extends Model
         'title',
         'doc_number',
         'category',
+        'ata_chapter_id',
+        'aircraft_document_folder_id',
         'aircraft_id',
         'part_id',
         'job_card_id',
@@ -37,6 +39,16 @@ class TechnicalDocument extends Model
     public function aircraft(): BelongsTo
     {
         return $this->belongsTo(Aircraft::class);
+    }
+
+    public function ataChapter(): BelongsTo
+    {
+        return $this->belongsTo(AtaChapter::class);
+    }
+
+    public function aircraftDocumentFolder(): BelongsTo
+    {
+        return $this->belongsTo(AircraftDocumentFolder::class, 'aircraft_document_folder_id');
     }
 
     public function part(): BelongsTo

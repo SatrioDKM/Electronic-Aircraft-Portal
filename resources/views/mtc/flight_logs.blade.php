@@ -61,39 +61,39 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
                         <!-- Log Number -->
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
-                                No. Flight Log (AML Number)
+                        <div class="flex flex-col">
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 whitespace-nowrap">
+                                No. Flight Log (AML)
                             </label>
                             <input type="text" name="log_number" value="{{ old('log_number') }}" required placeholder="misal: FL-2026-8805"
-                                   class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 text-xs font-mono uppercase focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+                                   class="w-full px-3 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 text-xs font-mono uppercase focus:ring-2 focus:ring-rose-500 focus:outline-none" />
                             <x-input-error :messages="$errors->get('log_number')" class="mt-1 text-rose-400 text-xs" />
                         </div>
 
                         <!-- Added Flight Hours -->
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+                        <div class="flex flex-col">
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 whitespace-nowrap">
                                 Added FH (Jam Terbang)
                             </label>
                             <div class="relative">
                                 <input type="number" step="0.01" min="0.01" name="added_fh" value="{{ old('added_fh') }}" required placeholder="2.50"
-                                       class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 text-xs font-mono focus:ring-2 focus:ring-rose-500 focus:outline-none" />
-                                <span class="absolute right-3 top-2 text-[10px] text-slate-500 uppercase font-mono">Hours</span>
+                                       class="w-full px-3 py-2.5 pr-16 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 text-xs font-mono focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-500 uppercase font-mono">Hours</span>
                             </div>
                             <x-input-error :messages="$errors->get('added_fh')" class="mt-1 text-rose-400 text-xs" />
                         </div>
 
                         <!-- Added Flight Cycles -->
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
-                                Added FC (Siklus Pendaratan)
+                        <div class="flex flex-col">
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 whitespace-nowrap">
+                                Added FC (Siklus)
                             </label>
                             <div class="relative">
                                 <input type="number" min="1" name="added_fc" value="{{ old('added_fc', 1) }}" required placeholder="1"
-                                       class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 text-xs font-mono focus:ring-2 focus:ring-rose-500 focus:outline-none" />
-                                <span class="absolute right-3 top-2 text-[10px] text-slate-500 uppercase font-mono">Cycles</span>
+                                       class="w-full px-3 py-2.5 pr-16 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 text-xs font-mono focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-500 uppercase font-mono">Cycles</span>
                             </div>
                             <x-input-error :messages="$errors->get('added_fc')" class="mt-1 text-rose-400 text-xs" />
                         </div>
@@ -112,42 +112,44 @@
                 </form>
             </div>
 
-            <!-- Auto-Accumulation Logic Card -->
+            <!-- Live Fleet FH & FC Summary Card -->
             <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
                 <div>
-                    <h3 class="text-sm font-bold uppercase tracking-wider text-rose-400 flex items-center gap-2 mb-3">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                        Mekanisme Auto-Accumulation
-                    </h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">
-                        Saat Flight Log disimpan dalam transaksi database terproteksi (<code class="text-sky-300">DB::transaction</code>):
-                    </p>
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-sky-400 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                            </svg>
+                            Status Jam Terbang Armada
+                        </h3>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Live</span>
+                    </div>
 
-                    <ul class="mt-3 space-y-2.5 text-xs text-slate-400">
-                        <li class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-rose-500/20 text-rose-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                            <span>Mencatat baris log baru ke tabel <strong class="text-slate-200">flight_logs</strong> beserta user pencatat.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-rose-500/20 text-rose-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                            <span>Menambahkan <strong class="text-sky-300">added_fh</strong> ke <strong class="text-slate-200">total_fh</strong> dan <strong class="text-purple-300">added_fc</strong> ke <strong class="text-slate-200">total_fc</strong> pesawat.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-rose-500/20 text-rose-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-                            <span>Mengakumulasi <strong class="text-slate-200">tsn_fh, tso_fh, csn_fc, cso_fc</strong> pada <strong class="text-emerald-400">SEMUA komponen</strong> berstatus <em class="text-white">Installed</em> di pesawat tersebut.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-rose-500/20 text-rose-400 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
-                            <span>Membuat catatan kronologis otomatis di tabel audit <strong class="text-slate-200">audit_logs</strong>.</span>
-                        </li>
-                    </ul>
+                    <div class="space-y-2.5">
+                        @foreach ($aircrafts as $ac)
+                            <div class="p-3 rounded-xl bg-slate-950/75 border border-slate-800/90 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-black font-mono text-white">{{ $ac->registration_number }}</span>
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold
+                                            {{ $ac->status === 'Serviceable' ? 'bg-emerald-500/15 text-emerald-300' : ($ac->status === 'Under Maintenance' ? 'bg-amber-500/15 text-amber-300' : 'bg-rose-500/15 text-rose-300') }}">
+                                            {{ $ac->status }}
+                                        </span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-400 block truncate">{{ $ac->aircraftType->name ?? '-' }}</span>
+                                </div>
+                                <div class="text-right font-mono shrink-0">
+                                    <div class="text-xs font-bold text-sky-300">{{ number_format($ac->total_fh, 2) }} FH</div>
+                                    <div class="text-[11px] font-semibold text-purple-300">{{ number_format($ac->total_fc) }} FC</div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
 
-                <div class="mt-4 p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-[11px] text-slate-400">
-                    <span class="text-emerald-400 font-semibold block mb-0.5">&check; Airworthiness Audit Ready</span>
-                    Menjamin akurasi kalkulasi jam terbang komponen tanpa intervensi manual.
+                <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 flex items-center justify-between">
+                    <span>Total Log Tercatat</span>
+                    <span class="font-mono font-bold text-slate-200">{{ $flightLogs->count() }} Penerbangan</span>
                 </div>
             </div>
         </div>

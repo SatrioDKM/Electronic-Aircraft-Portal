@@ -53,4 +53,9 @@ class JobCard extends Model
     {
         return $this->hasMany(TechnicalDocument::class);
     }
+
+    public function technicalDocument()
+    {
+        return $this->hasOne(TechnicalDocument::class)->latestOfMany();
+    }
 }
